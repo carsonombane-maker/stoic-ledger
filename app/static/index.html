@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stoic Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main id="auth" hidden>
+  <section class="auth-box">
+    <h1>Stoic Ledger</h1>
+    <p class="lede">A trading journal that measures what your rule-breaking costs you.</p>
+    <form id="auth-form">
+      <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      <label>Password <input name="password" type="password" minlength="8" required autocomplete="current-password"></label>
+      <p id="auth-error" class="error" role="alert"></p>
+      <div class="row">
+        <button type="submit" data-mode="login">Log in</button>
+        <button type="submit" data-mode="register" class="quiet">Create account</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<main id="app" hidden>
+  <header class="top">
+    <span class="brand">Stoic Ledger</span>
+    <span><span id="plan-line"></span> <button id="logout" class="quiet small">Log out</button></span>
+  </header>
+
+  <section class="maxim">
+    <blockquote id="maxim-text"></blockquote>
+    <p id="maxim-author"></p>
+    <p id="warning" class="warning" role="status" hidden></p>
+  </section>
+
+  <section class="curve-section">
+    <div class="curve-head">
+      <h2>Equity curve</h2>
+      <p id="curve-sub"></p>
+    </div>
+    <svg id="curve" viewBox="0 0 800 260" preserveAspectRatio="none" role="img" aria-label="Equity curve"></svg>
+    <p id="curve-empty" class="empty">No closed trades yet. Log your first trade below.</p>
+  </section>
+
+  <div class="columns">
+    <section>
+      <h2>The cost of breaking your rules</h2>
+      <div id="adherence" class="adherence"></div>
+      <h2>By emotion</h2>
+      <table id="emotions"><thead><tr><th>Emotion</th><th>Trades</th><th>Win rate</th><th>Expectancy</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section>
+      <h2>Edge</h2>
+      <dl id="edge" class="edge"></dl>
+      <h2>Drawdown risk</h2>
+      <form id="sim-form" class="inline">
+        <label>Risk per trade % <input name="risk_pct" type="number" step="0.1" min="0.1" max="10" value="1"></label>
+        <label>Drawdown limit % <input name="dd_limit_pct" type="number" step="0.5" min="1" max="100" value="10"></label>
+        <button type="submit" class="quiet">Simulate</button>
+      </form>
+      <p id="sim-result" class="sim"></p>
+    </section>
+  </div>
+
+  <section>
+    <h2>Log a trade</h2>
+    <form id="trade-form" class="trade-form">
+      <label>Symbol <input name="symbol" value="XAUUSD" required maxlength="20"></label>
+      <label>Side <select name="side"><option>buy</option><option>sell</option></select></label>
+      <label>Profit or loss <input name="pnl" type="number" step="0.01" required></label>
+      <label>Amount risked <input name="risk" type="number" step="0.01" min="0.01" required></label>
+      <label>Emotion <select name="emotion"><option>calm</option><option>fear</option><option>greed</option><option>revenge</option><option>fomo</option><option>bored</option></select></label>
+      <label class="check"><input name="followed_plan" type="checkbox" checked> I followed my plan</label>
+      <label class="wide">Note <input name="note" maxlength="500"></label>
+      <button type="submit">Save trade</button>
+    </form>
+    <p id="trade-error" class="error" role="alert"></p>
+  </section>
+
+  <section>
+    <h2>Trades</h2>
+    <table id="trades"><thead><tr><th>Closed</th><th>Symbol</th><th>Side</th><th>P/L</th><th>R</th><th>Plan</th><th>Emotion</th><th></th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
